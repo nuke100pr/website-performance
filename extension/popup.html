@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Pagepulse</title>
+  <style>
+    body {
+      font: 14px/1.5 system-ui;
+      color: #191934;
+      width: 320px;
+      margin: 20px;
+    }
+    button {
+      background: #6345eb;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px;
+      font: inherit;
+      cursor: pointer;
+    }
+    li {
+      margin: 12px 0;
+    }
+    li button {
+      display: block;
+      padding: 5px;
+    }
+    h1 {
+      letter-spacing: -1px;
+    }
+  </style>
+  <h1>Pagepulse</h1>
+  <button id="run">Inspect current page</button>
+  <p role="status">Local check only. No browsing history is saved.</p>
+  <ul></ul>
+  <footer hidden>
+    Automated checks are incomplete. Open the dashboard to run a separate lab
+    test. Only the page origin is sent.
+    <p><button id="open">Open full checker ↗</button></p>
+  </footer>
+  <script src="popup.js"></script>
+</html>

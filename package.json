@@ -1,0 +1,54 @@
+{
+  "name": "website-performance",
+  "version": "1.0.0",
+  "description": "Pagepulse website performance and accessibility checker",
+  "scripts": {
+    "test": "tsx --test tests/*.ts",
+    "build": "tsc && vite build && webpack --config extension/webpack.cjs",
+    "start": "tsx server/index.ts",
+    "dev": "vite",
+    "admin": "tsx server/admin.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nuke100pr/website-performance.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nuke100pr/website-performance/issues"
+  },
+  "homepage": "https://github.com/nuke100pr/website-performance#readme",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ipaddr.js": "^2.5.0",
+    "lighthouse": "^13.9.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

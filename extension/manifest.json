@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Pagepulse",
+  "description": "Check loading and accessibility in the active tab on demand.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Inspect with Pagepulse"
+  }
+}
