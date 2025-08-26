@@ -94,7 +94,18 @@ export function Dashboard({
               onClick={() => {
                 select("All");
                 set(0);
-                setTimeout(() => window.print(), 100);
+                setTimeout(() => {
+                  const closed = document.querySelectorAll<HTMLDetailsElement>(
+                    "article details:not([open])",
+                  );
+                  closed.forEach((el) => (el.open = true));
+                  window.addEventListener(
+                    "afterprint",
+                    () => closed.forEach((el) => (el.open = false)),
+                    { once: true },
+                  );
+                  window.print();
+                }, 100);
               }}
             >
               Print / PDF
@@ -103,7 +114,7 @@ export function Dashboard({
         </details>
       </div>
       {job.share && (
-        <p>
+        <p className="shareLink">
           Anyone with this link can see the redacted report.{" "}
           <a href={link}>{link}</a>
         </p>

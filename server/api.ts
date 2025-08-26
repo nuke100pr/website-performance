@@ -17,6 +17,11 @@ const secret = () => randomBytes(32).toString("hex");
 const derive = async (p: string, s: string) =>
   (await promisify(scrypt)(p, s, 64)) as Buffer;
 export const app = express();
+if (process.env.PROXY_HOPS) {
+  const hops = Number(process.env.PROXY_HOPS);
+  if (!Number.isInteger(hops) || hops < 1) throw Error("Invalid PROXY_HOPS");
+  app.set("trust proxy", hops);
+}
 app.use(helmet(), express.json({ limit: "8kb" }));
 const api = express.Router();
 app.use("/api", api);
@@ -122,12 +127,10 @@ api.post(
       url = normalize(req.body.url);
       await resolvePublic(new URL(url).hostname);
     } catch {
-      return res
-        .status(400)
-        .json({
-          error:
-            "Enter a reachable public HTTP or HTTPS address on a standard port.",
-        });
+      return res.status(400).json({
+        error:
+          "Enter a reachable public HTTP or HTTPS address on a standard port.",
+      });
     }
     if (req.path === "/sites") {
       if (!member) return res.sendStatus(401);

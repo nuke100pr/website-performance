@@ -585,3 +585,8 @@ progress {
   background: #6345eb;
   color: white;
 }
+@media print {
+  .shareLink {
+    display: none;
+  }
+}

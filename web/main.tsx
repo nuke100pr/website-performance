@@ -67,7 +67,16 @@ function App() {
               if (x.report || x.error) refresh().catch(fail);
             }
           })
-          .catch(fail),
+          .catch((e) => {
+            if (active) {
+              fail(e);
+              set({
+                ...job,
+                status: "FAILED",
+                error: "Status unavailable. Reopen this scan from My sites.",
+              });
+            }
+          }),
       1200,
     );
     return () => {
@@ -208,7 +217,11 @@ function App() {
                 <h2>
                   <LoaderCircle className="spin" /> {job.status} · {job.url}
                 </h2>
-                <progress max="5" value={stages.indexOf(job.status) + 1} />
+                <progress
+                  aria-label="Scan progress"
+                  max="5"
+                  value={stages.indexOf(job.status) + 1}
+                />
                 <p>Keep this tab open or check My sites for progress.</p>
               </article>
             ) : job.error ? (
